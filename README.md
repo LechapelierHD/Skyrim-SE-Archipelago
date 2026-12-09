@@ -1,4 +1,4 @@
-# Skyrim-SE-Archipelago
+# Skyrim Special Edition - Archipelago Randomizer
 
 This repository contains the **APWorld**, the **mod** and the **launcher** that bring **Skyrim Special Edition** into the [Archipelago](https://archipelago.gg) multiworld randomizer.
 
@@ -65,16 +65,18 @@ Installation is done through the provided launcher, which handles both the mod i
 
 ## ⚙️ What is randomized
 
-* **Locations (checks):** about 750 with the default options, split between:
+* **Locations (checks):** about 890 with the default options, split between:
   * Discovered locations;
-  * Completed quests;
+  * Completed quests (main, guild, Daedric, side and miscellaneous; not repeatable ones);
   * Learned words of power;
   * Skill books obtained;
   * Standing Stones activated.
 * **Received items:**
   * **Travel passes:** Whiterun is open from the start. Checks from other regions (including Solstheim) are held until you receive their pass.
   * **Dragon Soul Fragments:** required in the generation logic to finish the main quest.
+  * **Shouts:** each of the 27 shouts is locked until you receive it (`shout_lock` option). Learning a word of power still gives its check. Dragonrend and Unrelenting Force are always required for the end of the game, because the main quest needs them.
   * **Fillers:** gold, lockpicks, healing potions, grand soul gems, dragon souls and perk points.
+* **DeathLink (optional):** when a player with `death_link` enabled dies, the other players who enabled it die too.
 * **In-game markers:**
   * A golden arrow appears above nearby locations, books and stones.
   * The **Checks Archipelago** quest marks the 5 closest undiscovered locations on the map and compass.
@@ -86,16 +88,16 @@ Installation is done through the provided launcher, which handles both the mod i
 | `quest_checks` | Quests give checks | on |
 | `skill_book_checks` | Skill books give checks | on |
 | `shout_checks` | Words of power give checks | on |
-| `civil_war` | Civil war side (`legion` or `stormcloaks`) | `legion` |
-| `dawnguard` | Dawnguard side (`dawnguard` or `vampires`) | `dawnguard` |
-| `dark_brotherhood` | Dark Brotherhood (`join` or `destroy`) | `join` |
-| `kill_paarthurnax` | Includes the check for killing Paarthurnax | off |
+| `death_link` | A player's death kills the other players who enabled it (DeathLink) | off |
+| `shout_lock` | Each shout is locked until received as an item (words still give checks) | on |
 
 ---
 
 ## ⚠️ Known limitations
 
-* Prerequisites between quests and locations are not modelled.
+* Prerequisites between quests and locations are not modelled. A quest that excludes another can stay impossible in a given game.
+* Repeatable quests (bounties, radiant tasks, Creation Club quests) give no check.
+* Shout locking, DeathLink and the extra quest checks have only been tested against a simulated game, not in Skyrim itself.
 * Quests and words of power have no in-game marker.
 * Map markers, the launcher's connection with the real game, and the skill book and Standing Stone checks still need in-game testing.
 
