@@ -1,7 +1,5 @@
 # Skyrim Special Edition - Archipelago Randomizer
 
-🇫🇷 [Version française](README.md)
-
 This repository contains the **APWorld**, the **mod** and the **launcher** that bring **Skyrim Special Edition** into the [Archipelago](https://archipelago.gg) multiworld randomizer.
 
 > **Experimental version.** Keep a separate save for your Archipelago games.
