@@ -1,4 +1,5 @@
-# Skyrim Special Edition - Archipelago Randomizer
+# Skyrim Special Edition - Archipelago Randomizer<img width="1024" height="1024" alt="logo" src="https://github.com/user-attachments/assets/144d2ce3-cc14-41da-a06a-cbb617791ca3" />
+
 
 This repository contains the **APWorld**, the **mod** and the **launcher** that bring **Skyrim Special Edition** into the [Archipelago](https://archipelago.gg) multiworld randomizer.
 
