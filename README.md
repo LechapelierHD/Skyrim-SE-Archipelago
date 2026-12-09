@@ -2,10 +2,6 @@
 
 <img src="archipelago-skyrim-icon.png" alt="Logo Skyrim Archipelago" width="160">
 
-![Version](https://shields.io)
-![Archipelago](https://shields.io)
-![Statut](https://shields.io)
-
 Ce dépôt contient l'**APWorld**, le **mod** et le **launcher** permettant d'intégrer **Skyrim Special Edition** au système de randomizer multiworld [Archipelago](https://archipelago.gg).
 
 > **Version expérimentale.** Conservez une sauvegarde distincte pour vos parties Archipelago.
