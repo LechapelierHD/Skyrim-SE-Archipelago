@@ -1,127 +1,127 @@
 # Skyrim Special Edition - Archipelago Randomizer
 
-<img src="archipelago-skyrim-icon.png" alt="Skyrim Archipelago logo" width="160">
+<img src="archipelago-skyrim-icon.png" alt="Logo Skyrim Archipelago" width="160">
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue?style=flat-square)
-![Archipelago](https://img.shields.io/badge/Archipelago-0.6.7%2B-green?style=flat-square)
-![Status](https://img.shields.io/badge/status-experimental-orange?style=flat-square)
+![Version](https://shields.io)
+![Archipelago](https://shields.io)
+![Statut](https://shields.io)
 
-This project contains the **APWorld**, the **mod** and the **launcher** that bring **Skyrim Special Edition** into the [Archipelago](https://archipelago.gg) multiworld randomizer.
+Ce dépôt contient l'**APWorld**, le **mod** et le **launcher** permettant d'intégrer **Skyrim Special Edition** au système de randomizer multiworld [Archipelago](https://archipelago.gg).
 
-> **Experimental version.** Keep a separate save for your Archipelago games.
+> **Version expérimentale.** Conservez une sauvegarde distincte pour vos parties Archipelago.
 
-> The launcher is available in French and English: use the **Langue / Language** button in the sidebar. The mod's own in-game messages are currently in French only. Button names below are given in French, with a translation.
+> Le launcher est disponible en français et en anglais via le bouton **Langue / Language** dans la barre latérale. Les messages en jeu du mod sont actuellement uniquement en français.
 
 ---
 
-## 📋 Requirements
+## 📋 Prérequis
 
-* **Skyrim Special Edition** on Steam (tested with version `1.7.104`), with the Dawnguard, Hearthfire and Dragonborn add-ons.
-* **Mod Organizer 2**.
-* **SKSE64** (`2.3.1`), **PapyrusUtil** and **Address Library for SKSE Plugins**, matching your game version.
-* **.NET 10 Desktop Runtime** for the launcher.
-* **Archipelago** `0.6.7` or later, only to **generate or host** a game. You do not need it to join one.
+Avant de commencer, assurez-vous de disposer des éléments suivants :
+* **Skyrim Special Edition** sur Steam (testé avec la version `1.7.104`), incluant les extensions Dawnguard, Hearthfire et Dragonborn.
+* **Mod Organizer 2** installé et fonctionnel.
+* **SKSE64** (`2.3.1`), **PapyrusUtil** et **Address Library for SKSE Plugins**, correspondant à la version de votre jeu.
+* **.NET 10 Desktop Runtime** pour faire fonctionner le launcher.
+* **Archipelago** (version `0.6.7` ou supérieure), uniquement nécessaire pour **générer ou héberger** une partie (inutile pour en rejoindre une).
 
 ---
 
 ## 🚀 Installation
 
-### 1. Install the mod
-1. Close Skyrim and Mod Organizer.
-2. Open `Skyrim.AP.Launcher.exe`.
-3. Go to **État de la configuration** (Setup status) and click **Installer le mod dans Mod Organizer** (Install the mod into Mod Organizer).
+L'installation se fait via le launcher fourni, qui gère à la fois le mod dans Mod Organizer et l'ajout du monde dans Archipelago.
 
-The launcher copies the mod, enables it in the selected profile, turns on Papyrus logging and reports missing requirements (it does not install them).
+### 1. Installer le Mod (Dans le jeu)
+1. Fermez Skyrim et Mod Organizer 2.
+2. Lancez `Skyrim.AP.Launcher.exe`.
+3. Rendez-vous dans l'onglet **État de la configuration** et cliquez sur **Installer le mod dans Mod Organizer**.
 
-### 2. Install the APWorld (to generate or host)
-In **État de la configuration** (Setup status), click **Installer l'apworld** (Install the apworld).
+*Note : Le launcher copie le mod, l'active dans le profil sélectionné, active les logs Papyrus et signale les prérequis manquants (sans les installer automatiquement).*
 
----
-
-## 🎮 How to play
-
-1. Create your `.yaml` in the launcher with **Créer mon YAML** (Create my YAML) and send it to the host. To host, use **Héberger un multimonde** (Host a multiworld): it generates the game from the players' YAML files.
-2. In the launcher, open **Rejoindre un multimonde** (Join a multiworld) and fill in:
-   * **Server address:** `archipelago.gg:[port]` (or `localhost:38281` for a local server)
-   * **Player name (slot):** the name set in your YAML
-   * **Password:** leave empty if there is none
-3. Click **Se connecter** (Connect) and **keep the launcher open** for the whole session.
-4. Start the game with **SKSE from Mod Organizer**: pick `SKSE` in the list at the top right, then click **Run**. The launcher does not start the game itself.
+### 2. Installer l'APWorld (Pour générer ou héberger)
+1. Dans l'onglet **État de la configuration** du launcher, cliquez sur **Installer l'apworld**.
 
 ---
 
-## ⚙️ What is randomized
+## 🎮 Comment jouer (Connexion au Multiworld)
 
-### Locations (checks)
-About 750 with the default options:
-* discovered locations;
-* completed quests;
-* learned words of power;
-* skill books obtained;
-* Standing Stones activated.
+1. Créez votre fichier `.yaml` dans le launcher via **Créer mon YAML** et envoyez-le à l'hôte. Pour héberger, utilisez **Héberger un multimonde** afin de générer la partie à partir des fichiers YAML des joueurs.
+2. Dans le launcher, ouvrez **Rejoindre un multimonde** et renseignez :
+   * **Adresse du serveur :** `archipelago.gg:[port]` (ou `localhost:38281` pour un serveur local)
+   * **Nom du joueur (slot) :** le nom défini dans votre YAML
+   * **Mot de passe :** *(laisser vide s'il n'y en a pas)*
+3. Cliquez sur **Se connecter** et **gardez le launcher ouvert** pendant toute la session.
+4. Lancez le jeu via **SKSE depuis Mod Organizer** : sélectionnez `SKSE` dans la liste en haut à droite, puis cliquez sur **Run** *(le launcher ne démarre pas le jeu lui-même)*.
 
-### Received items
-* **Travel passes:** Whiterun is open from the start. Checks from other regions (including Solstheim) are held until you receive their pass.
-* **Dragon Soul Fragments**, required for the end of the main quest in the generation logic.
-* **Fillers:** gold, lockpicks, healing potions, grand soul gems, dragon souls and perk points.
+---
 
-### In-game markers
-* A golden arrow above nearby locations, books and stones.
-* The **Checks Archipelago** quest marks the 5 closest undiscovered locations on the map and compass.
+## ⚙️ Ce qui est randomisé
 
-### YAML options
+* **Emplacements (Checks) :** Environ 750 avec les options par défaut, répartis entre :
+  * Les lieux découverts ;
+  * Les quêtes terminées ;
+  * Les mots de puissance appris ;
+  * Les livres de compétence obtenus ;
+  * Les Pierres dressées activées.
+* **Objets reçus :**
+  * **Laissez-passer (Travel passes) :** Blancherive est ouverte dès le départ. Les checks des autres régions (y compris Solstheim) sont retenus jusqu'à l'obtention de leur laissez-passer.
+  * **Fragments d'âme de dragon :** requis dans la logique de génération pour terminer la quête principale.
+  * **Objets de remplissage (Fillers) :** or, crochets, potions de soin, gemmes spirituelles magistrales, âmes de dragon et points de compétence (perks).
+* **Indicateurs en jeu :**
+  * Une flèche dorée apparaît au-dessus des lieux, livres et pierres à proximité.
+  * La quête **Checks Archipelago** marque les 5 lieux non découverts les plus proches sur la carte et la boussole.
+* **Options YAML notables :**
 
-| Option | Effect | Default |
+| Option | Effet | Défaut |
 |---|---|---|
-| `fragments_required` | Fragments needed (1 to 30) | `15` |
-| `quest_checks` | Quests give checks | on |
-| `skill_book_checks` | Skill books give checks | on |
-| `shout_checks` | Words of power give checks | on |
-| `civil_war` | `legion` or `stormcloaks` | `legion` |
-| `dawnguard` | `dawnguard` or `vampires` | `dawnguard` |
-| `dark_brotherhood` | `join` or `destroy` | `join` |
-| `kill_paarthurnax` | Includes the check for killing Paarthurnax | off |
+| `fragments_required` | Nombre de fragments requis (1 à 30) | `15` |
+| `quest_checks` | Les quêtes donnent des checks | activé |
+| `skill_book_checks` | Les livres de compétence donnent des checks | activé |
+| `shout_checks` | Les mots de puissance donnent des checks | activé |
+| `civil_war` | Camp de la guerre civile (`legion` ou `stormcloaks`) | `legion` |
+| `dawnguard` | Camp de Dawnguard (`dawnguard` ou `vampires`) | `dawnguard` |
+| `dark_brotherhood` | Confrérie noire (`join` ou `destroy`) | `join` |
+| `kill_paarthurnax` | Inclut le check pour tuer Paarthurnax | désactivé |
 
 ---
 
-## ⚠️ Known limitations
+## ⚠️ Limitations connues
 
-* Prerequisites between quests and locations are not modelled.
-* Quests and words of power have no in-game marker.
-* Map markers, the launcher connection with the real game, and skill book and stone checks still need in-game testing.
+* Les prérequis entre les quêtes et les lieux ne sont pas modélisés.
+* Les quêtes et les mots de puissance n'ont pas de marqueur en jeu.
+* Les marqueurs sur la carte, la connexion du launcher avec le jeu réel ainsi que les checks des livres de compétence et des pierres dressées nécessitent encore des tests en jeu.
 
 ---
 
-## 🛠️ Building from source
+## 🛠️ Compiler depuis les sources (Développeurs)
 
-From the project folder:
+Depuis le dossier racine du projet :
 
-**APWorld**
+### APWorld (Python)
 ```powershell
 python -I archipelago\apworld\build.py
 ```
 
-**Mod**
+### Mod
 ```powershell
-python -I archipelago\mod\generer.py
+python -I archipelago\(\mod\generer.\)py
 ```
-Then build the `SkyrimArchipelago` project with `skyrim-modding-tools-mcp` (`buildProject`). Compiling the scripts requires the PapyrusUtil sources in `Data\Source\Scripts`.
+Compilez ensuite le projet `SkyrimArchipelago` avec `skyrim-modding-tools-mcp` (`buildProject`). La compilation des scripts nécessite les sources de PapyrusUtil dans `Data\Source\Scripts`.
 
-**Launcher** (after the mod, since it bundles the mod files)
+### Launcher (.NET)
+*(À compiler après le mod, car il embarque les fichiers de ce dernier)*
 ```powershell
 dotnet build -c Release archipelago\launcher
 ```
 
 ---
 
-## 🐛 Reporting a bug
+## 🐛 Signaler un bug
 
-In the launcher, open **Signaler un bug** (Report a bug): it creates a zip with your description and the logs. Nothing is sent automatically. Add your `.yaml` file and the game seed before sending it to the developer.
+Dans le launcher, ouvrez l'onglet **Signaler un bug** : cela génère une archive `.zip` contenant votre description et les fichiers journaux (logs). Rien n'est envoyé automatiquement. Pensez à joindre votre **fichier `.yaml`** et le **seed** de la partie avant d'envoyer l'archive au développeur.
 
 ---
 
-## 🙏 Credits
+## 🙏 Crédits & Licence
 
-* Built on [Archipelago](https://github.com/ArchipelagoMW/Archipelago).
-* Uses [SKSE64](https://skse.silverlock.org), PapyrusUtil and Address Library.
-* Unofficial project, not affiliated with Bethesda.
+* Basé sur le framework [Archipelago](https://github.com).
+* Utilise [SKSE64](https://silverlock.org), PapyrusUtil et Address Library.
+* Projet non officiel, non affilié à Bethesda.
