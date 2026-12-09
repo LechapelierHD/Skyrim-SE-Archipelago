@@ -117,8 +117,7 @@ Since this mod is in active development, you may encounter softlocks, crashes, o
 
 ---
 
-## 🙏 Crédits & Licence
-
-* Basé sur le framework [Archipelago](https://github.com).
-* Utilise [SKSE64](https://silverlock.org), PapyrusUtil et Address Library.
-* Projet non officiel, non affilié à Bethesda.
+## ⚠️ Disclaimer & Acknowledgments
+* **Disclaimer:** This is an **unofficial, community-made mod** built for compatibility with Archipelago. It is **not officially affiliated with, endorsed, or supported by the Archipelago team**. Please do not ask for support regarding this mod in the official Archipelago Discord.
+* Built using the open-source [Archipelago](https://archipelago.gg) multiworld framework.
+* Thanks to everyone helping with testing, reverse engineering, and logic verification!
