@@ -64,7 +64,7 @@ Installation is done through the provided launcher, which handles both the mod i
 
 ---
 
-## ⚙️ What is randomized
+## ⚙️ What is randomized Under evaluation and testing.
 
 * **Locations (checks):** about 890 with the default options, split between:
   * Discovered locations;
