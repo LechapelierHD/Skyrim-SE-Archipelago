@@ -54,6 +54,7 @@ Installation is done through the provided launcher, which handles both the mod i
 | **Accueil** (Home) | Reminds you how to start the game with SKSE from Mod Organizer 2. |
 | **Rejoindre un multimonde** (Join a multiworld) | Connects directly to the Archipelago server, without the Archipelago client. It sends the checks made in game and delivers the items you receive. |
 | **Créer mon YAML** (Create my YAML) | Creates your YAML file with a live preview, saves it in "Mes YAML" (My YAMLs) or copies it to the desktop. |
+| **Marqueurs** (Markers) | In-game marker settings: on/off, top-right banner, range, text size, detail level, hide blocked checks. Changes apply in game within a few seconds, without restarting. |
 | **Héberger un multimonde** (Host a multiworld) | Generates the game from the players' YAML files and starts a local server (Archipelago required). |
 | **État de la configuration** (Setup status) | Installs the apworld and the mod into Mod Organizer 2, enables the Papyrus log and reports missing requirements. |
 | **Mises à jour** (Updates) | Manually installs a patch (zip) dropped in the "Patchs" folder. |
@@ -71,15 +72,26 @@ Installation is done through the provided launcher, which handles both the mod i
   * Learned words of power;
   * Skill books obtained;
   * Standing Stones activated.
+  * Daedric artifacts and unique items obtained;
+  * Dragon claws obtained;
+  * Levels reached (up to a chosen level);
+  * Perks taken (up to a chosen number).
 * **Received items:**
   * **Travel passes:** Whiterun is open from the start. Checks from other regions (including Solstheim) are held until you receive their pass.
   * **Dragon Soul Fragments:** required in the generation logic to finish the main quest.
   * **Shouts:** each of the 27 shouts is locked until you receive it (`shout_lock` option). Learning a word of power still gives its check. Dragonrend and Unrelenting Force are always required for the end of the game, because the main quest needs them.
   * **Fillers:** gold, lockpicks, healing potions, grand soul gems, dragon souls and perk points.
+  * **Dragon claws:** with `dragon_claw_lock`, a claw found in the world is taken away until you receive it from the multiworld (the check is still sent).
+  * **Level Up:** gives you one level's worth of experience.
 * **DeathLink (optional):** when a player with `death_link` enabled dies, the other players who enabled it die too.
 * **In-game markers:**
   * A golden arrow appears above nearby locations, books and stones.
   * The **Checks Archipelago** quest marks the 5 closest undiscovered locations on the map and compass.
+  * Text labels like the RE Village mod: `[AP] Lockpicks (10) (for you)  35m  +2m`, showing the item hidden in the check, who it is for, the distance and the height difference.
+  * Labels also mark artifacts, unique items, dragon claws and books lying in a chest, a barrel or on an NPC.
+  * Colours: red for a trap, gold for a progression item, blue for a useful item, white for the rest, grey for a check held by a missing travel pass.
+  * The text size follows the screen resolution (ultrawide included); **numpad +** and **numpad -** make it bigger or smaller in game (50 % to 250 %).
+  * A banner at the top right shows your slot, your location and how many checks are nearby.
 * **Notable YAML options:**
 
 | Option | Effect | Default |
@@ -88,6 +100,11 @@ Installation is done through the provided launcher, which handles both the mod i
 | `quest_checks` | Quests give checks | on |
 | `skill_book_checks` | Skill books give checks | on |
 | `shout_checks` | Words of power give checks | on |
+| `unique_item_checks` | Daedric artifacts and unique items give checks | on |
+| `dragon_claw_checks` | Dragon claws give checks | on |
+| `dragon_claw_lock` | Dragon claws are locked until received as items | on |
+| `level_checks` | Each level from 2 up to this level gives a check (1 = none, max 81) | `30` |
+| `perk_checks` | Number of perks that give a check (0 = none, max 100) | `25` |
 | `death_link` | A player's death kills the other players who enabled it (DeathLink) | off |
 | `shout_lock` | Each shout is locked until received as an item (words still give checks) | on |
 
@@ -100,6 +117,9 @@ Installation is done through the provided launcher, which handles both the mod i
 * Shout locking, DeathLink and the extra quest checks have only been tested against a simulated game, not in Skyrim itself.
 * Quests and words of power have no in-game marker.
 * Map markers, the launcher's connection with the real game, and the skill book and Standing Stone checks still need in-game testing.
+* Labels showing the item inside a check need the launcher: the Archipelago Python client does not send that information to the game.
+* Dragon claw locking is handled by the launcher only.
+* Artifact, dragon claw, level and perk checks and the Level Up item still need in-game testing.
 
 ---
 
@@ -117,6 +137,9 @@ python -I archipelago\apworld\build.py
 python -I archipelago\mod\generer.py
 ```
 Then build the `SkyrimArchipelago` project with `skyrim-modding-tools-mcp` (`buildProject`). Compiling the scripts requires the PapyrusUtil sources and the SKSE sources (`Utility.psc`) in `Data\Source\Scripts`.
+
+### Marker plugin (SKSE, C++)
+Build `SKAP_Etiquettes.dll` from `archipelago\mod\etiquettes` with CMake (Visual Studio 2022 Build Tools, vcpkg, CommonLibSSE-NG) in `Release`, then copy it into `archipelago\mod\assets\SKSE\Plugins` before running `generer.py`.
 
 ### Launcher (.NET)
 *(Build it after the mod, since it bundles the mod's files)*
