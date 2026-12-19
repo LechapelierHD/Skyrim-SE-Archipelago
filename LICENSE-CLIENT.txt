@@ -1,0 +1,9 @@
+Skyrim Archipelago client (launcher)
+
+Copyright (c) 2026 LechapelierHD. All rights reserved.
+
+You may download and use this client to play. You may not copy, modify,
+redistribute or sell it, or any part of its code or artwork, without the
+author's written permission.
+
+The mod and the apworld are under the MIT license: see LICENSE.
