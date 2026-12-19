@@ -1,164 +1,120 @@
-# Skyrim Special Edition - Archipelago Coming soon mod
+# Skyrim Special Edition — Archipelago Randomizer
 
-This repository contains the **APWorld**, the **mod** and the **launcher** that bring **Skyrim Special Edition** into the [Archipelago](https://archipelago.gg) multiworld randomizer.
+> **PLAYTEST — Under development. Everything is subject to change and improvement where needed.**
+> Several features have not been fully validated in-game yet. Back up your saves, and expect bugs.
 
-> **Experimental version.** Keep a separate save for your Archipelago games.
+$\color{red}\bigstar$ = **still to be tested in-game.**
 
-> The launcher is available in French and English through the **Langue / Language** button in the sidebar. The mod's in-game messages follow the game's language (French or English, based on `sLanguage` in `Skyrim.ini`); other languages are shown in English.
+**Synthorium catalog:** https://lechapelierhd.github.io/Synthorium-site/worlds.html
 
----
+Rediscover Skyrim in a new way! This mod turns **The Elder Scrolls V: Skyrim Special Edition** into a multiworld randomizer compatible with [Archipelago](https://archipelago.gg).
 
-## 📋 Requirements
+Finishing a quest, reading a skill book or learning a word of power can send an item to you, or to a friend playing a completely different game. When another player finds one of your items, the client delivers it to you while you play.
 
-Before you start, make sure you have the following:
-* **Skyrim Special Edition** on Steam (tested with version `1.7.104`), including the Dawnguard, Hearthfire and Dragonborn add-ons.
-* **Mod Organizer 2**, installed and working.
-* **SKSE64** (`2.3.1`), **PapyrusUtil** and **Address Library for SKSE Plugins**, matching your game version.
-* **.NET 10 Desktop Runtime** to run the launcher.
-* **Archipelago** (version `0.6.7` or later), only needed to **generate or host** a game (not needed to join one).
+Play **solo** or **in a multiworld**.
 
 ---
 
-## 🚀 Installation
+## Goal
 
-Installation is done through the provided launcher, which handles both the mod in Mod Organizer and adding the world to Archipelago.
-
-### 1. Install the mod (in the game)
-1. Close Skyrim and Mod Organizer 2.
-2. Run `Skyrim.AP.Launcher.exe`.
-3. Go to the **État de la configuration** (Setup status) tab and click **Installer le mod dans Mod Organizer** (Install the mod into Mod Organizer).
-
-*Note: the launcher copies the mod, enables it in the selected profile, turns on Papyrus logging and reports missing requirements (it does not install them automatically).*
-
-### 2. Install the APWorld (to generate or host)
-1. In the launcher's **État de la configuration** (Setup status) tab, click **Installer l'apworld** (Install the apworld).
+Choose your final goal:
+* **Alduin** *(default)*: Collect the required Dragon Soul Fragments and travel passes, then finish the main quest.
+* **Miraak:** Finish *At the Summit of Apocrypha* (requires the Dragonborn DLC).
+* **Harkon:** Finish *Kindred Judgment* (requires the Dawnguard DLC).
+* **Stones of Barenziah:** Find the required number of stones.
 
 ---
 
-## 🎮 How to play (connecting to the multiworld)
+## What Is Randomized?
 
-1. Create your `.yaml` file in the launcher with **Créer mon YAML** (Create my YAML) and send it to the host. To host, use **Héberger un multimonde** (Host a multiworld) to generate the game from the players' YAML files.
-2. In the launcher, open **Rejoindre un multimonde** (Join a multiworld) and fill in:
-   * **Server address:** `archipelago.gg:[port]` (or `localhost:38281` for a local server)
-   * **Player name (slot):** the name set in your YAML
-   * **Password:** *(leave empty if there is none)*
-3. Click **Se connecter** (Connect) and **keep the launcher open** for the whole session.
-4. Start the game through **SKSE from Mod Organizer**: pick `SKSE` in the list at the top right, then click **Run** *(the launcher does not start the game itself)*.
+### Items in the multiworld
+* **Travel Passes:** Whiterun is open from the start. Every other hold, and Solstheim, needs its pass.
+* **Dragon Soul Fragments:** Required for the Alduin goal.
+* **Shouts and powers:** Shouts, Standing Stone powers, Beast Form and Vampire Lord (when shout lock is on).
+* **Dragon claws:** The claws that open crypt doors (when claw lock is on).
+* **Keys:** Key to the College of Winterhold.
+* **Magic and level caps (optional):** The schools of magic and `Level Cap +5` items.
+* **Supplies:** Gold, lockpicks, healing potions, grand soul gems, dragon souls, perk points, level ups and `Carry Weight +50`.
+* **Traps (optional):** Dragon, Bandit Ambush, Disarm, Chicken, Wolf Pack and Storm.
 
----
+### The following are considered checks
+Depending on your options:
+* **Quests** completed. $\color{red}\bigstar$
+* **Locations** discovered on the map.
+* **Standing Stones.**
+* **Skill books** and **words of power.**
+* **Daedric artifacts and unique items.**
+* **Dragon claws.**
+* **Character levels and perks.**
+* **Stones of Barenziah.**
+* **Secondary checks (optional):** First forging, potion or enchantment, activity goals and small side tasks.
 
-## 🧰 The launcher in detail
+Quest-giver NPCs are marked in-game, in purple if you are missing the region's pass. $\color{red}\bigstar$
 
-| Tab / button | What it does |
-|---|---|
-| **Accueil** (Home) | Reminds you how to start the game with SKSE from Mod Organizer 2. |
-| **Rejoindre un multimonde** (Join a multiworld) | Connects directly to the Archipelago server, without the Archipelago client. It sends the checks made in game and delivers the items you receive. |
-| **Créer mon YAML** (Create my YAML) | Creates your YAML file with a live preview, saves it in "Mes YAML" (My YAMLs) or copies it to the desktop. |
-| **Marqueurs** (Markers) | In-game marker settings: on/off, top-right banner, range, text size, detail level, hide blocked checks. Changes apply in game within a few seconds, without restarting. |
-| **Héberger un multimonde** (Host a multiworld) | Generates the game from the players' YAML files and starts a local server (Archipelago required). |
-| **État de la configuration** (Setup status) | Installs the apworld and the mod into Mod Organizer 2, enables the Papyrus log and reports missing requirements. |
-| **Mises à jour** (Updates) | Manually installs a patch (zip) dropped in the "Patchs" folder. |
-| **Signaler un bug** (Report a bug) | Creates a zip with your description, the logs and an **automatic diagnosis** (`00-PROBLEMES.txt`) that checks the connection, the mod installation, SKSE, the Papyrus log and crashes, with a fix for each problem. The history lets you show the zip, copy it to the desktop or delete it. |
-| **Langue / Language** | Switches the launcher between French and English. |
-| **Support** | Opens the Discord server to ask for help. |
-
----
-
-## ⚙️ What is randomized Under evaluation and testing.
-
-* **Locations (checks):** about 890 with the default options, split between:
-  * Discovered locations;
-  * Completed quests (main, guild, Daedric, side and miscellaneous; not repeatable ones);
-  * Learned words of power;
-  * Skill books obtained;
-  * Standing Stones activated.
-  * Daedric artifacts and unique items obtained;
-  * Dragon claws obtained;
-  * Levels reached (up to a chosen level);
-  * Perks taken (up to a chosen number).
-* **Received items:**
-  * **Travel passes:** Whiterun is open from the start. Checks from other regions (including Solstheim) are held until you receive their pass.
-  * **Dragon Soul Fragments:** required in the generation logic to finish the main quest.
-  * **Shouts:** each of the 27 shouts is locked until you receive it (`shout_lock` option). Learning a word of power still gives its check. Dragonrend and Unrelenting Force are always required for the end of the game, because the main quest needs them.
-  * **Fillers:** gold, lockpicks, healing potions, grand soul gems, dragon souls and perk points.
-  * **Dragon claws:** with `dragon_claw_lock`, a claw found in the world is taken away until you receive it from the multiworld (the check is still sent).
-  * **Level Up:** gives you one level's worth of experience.
-* **DeathLink (optional):** when a player with `death_link` enabled dies, the other players who enabled it die too.
-* **In-game markers:**
-  * A golden arrow appears above nearby locations, books and stones.
-  * The **Checks Archipelago** quest marks the 5 closest undiscovered locations on the map and compass.
-  * Text labels like the RE Village mod: `[AP] Lockpicks (10) (for you)  35m  +2m`, showing the item hidden in the check, who it is for, the distance and the height difference.
-  * Labels also mark artifacts, unique items, dragon claws and books lying in a chest, a barrel or on an NPC.
-  * Colours: red for a trap, gold for a progression item, blue for a useful item, white for the rest, grey for a check held by a missing travel pass.
-  * The text size follows the screen resolution (ultrawide included); **numpad +** and **numpad -** make it bigger or smaller in game (50 % to 250 %).
-  * A banner at the top right shows your slot, your location and how many checks are nearby.
-* **Notable YAML options:**
-
-| Option | Effect | Default |
-|---|---|---|
-| `fragments_required` | Number of fragments required (1 to 30) | `15` |
-| `quest_checks` | Quests give checks | on |
-| `skill_book_checks` | Skill books give checks | on |
-| `shout_checks` | Words of power give checks | on |
-| `unique_item_checks` | Daedric artifacts and unique items give checks | on |
-| `dragon_claw_checks` | Dragon claws give checks | on |
-| `dragon_claw_lock` | Dragon claws are locked until received as items | on |
-| `level_checks` | Each level from 2 up to this level gives a check (1 = none, max 81) | `30` |
-| `perk_checks` | Number of perks that give a check (0 = none, max 100) | `25` |
-| `death_link` | A player's death kills the other players who enabled it (DeathLink) | off |
-| `shout_lock` | Each shout is locked until received as an item (words still give checks) | on |
+Not every quest or object in the game is a check.
 
 ---
 
-## ⚠️ Known limitations
+## Options
 
-* Prerequisites between quests and locations are not modelled. A quest that excludes another can stay impossible in a given game.
-* Repeatable quests (bounties, radiant tasks, Creation Club quests) give no check.
-* Shout locking, DeathLink and the extra quest checks have only been tested against a simulated game, not in Skyrim itself.
-* Quests and words of power have no in-game marker.
-* Map markers, the launcher's connection with the real game, and the skill book and Standing Stone checks still need in-game testing.
-* Labels showing the item inside a check need the launcher: the Archipelago Python client does not send that information to the game.
-* Dragon claw locking is handled by the launcher only.
-* Artifact, dragon claw, level and perk checks and the Level Up item still need in-game testing.
+Make your run easier or harder, depending on how you want to play.
+
+* **Game length:** Short (8 fragments), Normal (15), Long (25), or any number from 1 to 30.
+* **DLC:** Turn Dawnguard and Dragonborn on or off.
+* **Checks:** Turn each check category on or off, and choose how many levels, perks and stones count.
+* **Region spheres:** Holds open in tiers, starting with Whiterun's neighbours and ending with Solstheim.
+* **Locks:** Shouts, dragon claws, schools of magic, character level, College and Solstheim access.
+* **Traps:** Replace 0 to 80% of the filler items with traps. Above 50% is nightmare mode.
+* **Death link:** When you die, every player with death link dies too, and the reverse.
+
+Ready-made presets: **Short**, **Standard**, **Long**, **Easy (no traps)**, **Hard** and **Nightmare**.
+
+---
+
+## Installation
+
+### Requirements
+* Skyrim Special Edition
+* Mod Organizer 2
+* SKSE, Address Library for SKSE and PapyrusUtil SE
+* Archipelago 0.6.7
+
+### How to play
+1. Run `Skyrim.AP.Launcher.exe` (.NET is included).
+2. Open the setup status page (**État de la configuration**) and install the apworld and the mod into Mod Organizer 2, with Skyrim and Mod Organizer closed.
+3. Edit `Skyrim Special Edition.yaml` (or create one from the Options page) and generate your seed.
+4. Join the multiworld from the launcher (**Rejoindre un multimonde**) with the room address and your slot name.
+5. In Mod Organizer 2, select **SKSE**, click **Run**, and start a **new game**. Keep the launcher open while you play.
+
+**Updating?** Reinstall the apworld and the mod from the setup status page.
 
 ---
 
-## 🛠️ Building from source (developers)
+## Have any comments, concerns, or issues regarding this Archipelago?
 
-From the project's root folder:
-
-### APWorld (Python)
-```powershell
-python -I archipelago\apworld\build.py
-```
-
-### Mod
-```powershell
-python -I archipelago\mod\generer.py
-```
-Then build the `SkyrimArchipelago` project with `skyrim-modding-tools-mcp` (`buildProject`). Compiling the scripts requires the PapyrusUtil sources and the SKSE sources (`Utility.psc`) in `Data\Source\Scripts`.
-
-### Marker plugin (SKSE, C++)
-Build `SKAP_Etiquettes.dll` from `archipelago\mod\etiquettes` with CMake (Visual Studio 2022 Build Tools, vcpkg, CommonLibSSE-NG) in `Release`, then copy it into `archipelago\mod\assets\SKSE\Plugins` before running `generer.py`.
-
-### Launcher (.NET)
-*(Build it after the mod, since it bundles the mod's files)*
-```powershell
-dotnet build -c Release archipelago\launcher
-```
-
----
-## 🐛 Bugs, Issues & Support
 Since this mod is in active development, you may encounter softlocks, crashes, or minor bugs.
-* **Need help or found a bug?** Join our **[Discord Server](https://discord.gg/sTwHsm8y7U)** and **open a support ticket** to send us your bug report so our team can investigate and fix the issue.
-* **When submitting your bug report in a ticket**, please include:
+
+* **Need help or found a bug?** Join our **[Discord Server](https://discord.gg/Vdrd9JvcB2)** and **open a support ticket** so our team can investigate and fix the issue.
+* **When submitting your bug report**, please include:
   * Your **Archipelago seed**
   * Your **YAML configuration file**
-  * Any **error logs** generated by the launcher (`Skyrim.AP.Launcher`)
+  * The **zip file** generated by the launcher's bug report page (**Signaler un bug**)
 
 ---
 
-## ⚠️ Disclaimer & Acknowledgments
-* **Disclaimer:** This is an **unofficial, community-made mod** built for compatibility with Archipelago. It is **not officially affiliated with, endorsed, or supported by the Archipelago team**. Please do not ask for support regarding this mod in the official Archipelago Discord.
-* Built using the open-source [Archipelago](https://archipelago.gg) multiworld framework.
-* Thanks to everyone helping with testing, reverse engineering, and logic verification!
+## ⚠️ Disclaimer
+
+* This is an experimental release.
+* Civil War camps, vampire camps, and the Dark Brotherhood destruction and Paarthurnax endings are not randomized: one fixed side is kept.
+* This is a fan project, not affiliated with or endorsed by Bethesda.
+
+---
+
+## License & Credits
+
+* **Mod and apworld:** [MIT License](LICENSE).
+* **Client (launcher):** All rights reserved, see [LICENSE-CLIENT.txt](LICENSE-CLIENT.txt).
+
+© 2026 LechapelierHD.
+
+*Note: Parts of this project were generated with AI assistance, then manually reviewed, analyzed, tested, and corrected by a human.*
