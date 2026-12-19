@@ -3,7 +3,7 @@
 > **PLAYTEST — Under development. Everything is subject to change and improvement where needed.**
 > Several features have not been fully validated in-game yet. Back up your saves, and expect bugs.
 
-$\color{red}\bigstar$ = **still to be tested in-game.**
+🔴★ = **still to be tested in-game.**
 
 **Synthorium catalog:** https://lechapelierhd.github.io/Synthorium-site/worlds.html
 
@@ -39,7 +39,7 @@ Choose your final goal:
 
 ### The following are considered checks
 Depending on your options:
-* **Quests** completed. $\color{red}\bigstar$
+* **Quests** completed. 🔴★
 * **Locations** discovered on the map.
 * **Standing Stones.**
 * **Skill books** and **words of power.**
@@ -49,7 +49,7 @@ Depending on your options:
 * **Stones of Barenziah.**
 * **Secondary checks (optional):** First forging, potion or enchantment, activity goals and small side tasks.
 
-Quest-giver NPCs are marked in-game, in purple if you are missing the region's pass. $\color{red}\bigstar$
+Quest-giver NPCs are marked in-game, in purple if you are missing the region's pass. 🔴★
 
 Not every quest or object in the game is a check.
 
